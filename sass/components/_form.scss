@@ -1,0 +1,298 @@
+// .contact {
+//   grid-column: center-start / center-end;
+
+//   &__content{
+//     width: 100%;
+//     background-image: linear-gradient(to right bottom, $color-grey-dark-2, $color-secondary-dark);
+//     padding: 10rem;
+//   }
+// }
+
+// .book{
+//     background-image: linear-gradient(105deg,rgba($color-black, .9) 0%,rgba($color-black, .9) 50%, transparent 50%), url(../img/img3.jpg);
+//     background-size: cover;
+//     border-radius: 3px;
+//     box-shadow: 0 1.5rem 4rem rgba($color-black, .2);
+// }
+
+// .form {
+//     width: 50%;
+//     padding: 6rem;
+
+//     &__group:not(:last-child) {
+//         margin-bottom: 2rem;
+//     }
+
+//     &__input {
+//         font-size: 1.5rem;
+//         font-family: inherit;
+//         color: inherit;
+//         padding: 1.5rem 2rem;
+//         border-radius: 2px;
+//         background-color: rgba($color-white, .5);
+//         border: none;
+//         border-bottom: 3px solid transparent;
+//         width: 90%;
+//         display: block;
+//         transition: all .3s;
+
+//         @include respond(tab-port) {
+//             width: 100%;
+//         }
+
+//         &:focus {
+//             outline: none;
+//             box-shadow: 0 1rem 2rem rgba($color-black, .1);
+//             border-bottom: 3px solid $color-primary;
+//         }
+
+//         &:focus:invalid {
+//             border-bottom: 3px solid $color-secondary-dark;
+//         }
+
+//         &::-webkit-input-placeholder {
+//             color: $color-grey-dark-2;
+//         }
+//     }
+
+//     &__label {
+//         font-size: 1.2rem;
+//         font-weight: 700;
+//         margin-left: 2rem;
+//         margin-top: .7rem;
+//         display: block;
+//         transition: all .3s;
+//     }
+
+//     &__input:placeholder-shown + &__label {
+//         opacity: 0;
+//         visibility: hidden;
+//         transform: translateY(-4rem);
+//     }
+
+//     &__radio-group {
+//         width: 49%;
+//         display: inline-block;
+
+//         @include respond(tab-port) {
+//             width: 100%;
+//             margin-bottom: 2rem;
+//         }
+//     }
+
+//     &__radio-input {
+//         display: none;
+//     }
+
+//     &__radio-label {
+//         font-size: $default-font-size;
+//         cursor: pointer;
+//         position: relative;
+//         padding-left: 4.5rem;
+//     }
+
+//     &__radio-button {
+//         height: 3rem;
+//         width: 3rem;
+//         border: 5px solid $color-primary;
+//         border-radius: 50%;
+//         display: inline-block;
+//         position: absolute;
+//         left: 0;
+//         top: -.4rem;
+
+//         &::after {
+//             content: "";
+//             display: block;
+//             height: 1.3rem;
+//             width: 1.3rem;
+//             border-radius: 50%;
+//             position: absolute;
+//             top: 50%;
+//             left: 50%;
+//             transform: translate(-50%, -50%);
+//             background-color: $color-primary;
+//             opacity: 0;
+//             transition: opacity .2s;
+//         }
+//     }
+
+//     &__radio-input:checked ~ &__radio-label &__radio-button::after {
+//         opacity: 1;
+//     }
+
+// }
+
+// .text-area{
+//     min-width: 31rem;
+//     min-height: 10rem;
+// }
+
+input,
+button,
+select,
+textarea {
+  font: inherit;
+}
+
+input {
+  
+  accent-color: var(--accent);
+  outline:1px solid hsl(from var(--accent) h s 30%);
+}
+
+// input:valid {
+//   outline-color: var(--color-success);
+// }
+// input:invalid {
+//   outline-color: var(--color-danger);
+// }
+// input:user-valid {
+//   //:user-valid, i type something and as soon as i leave the field and then this effect kicks in.
+//   outline-color: var(--color-success);
+// }
+// input:user-invalid {
+//   outline-color: var(--color-danger);
+// }
+
+// //nothing is changing as long as the placeholder is there.// as soon as placeholder is gone, then we have these validation coming in.
+// input:not(:placeholder-shown):valid {
+//   outline-color: var(--color-success);
+// }
+// input:not(:placeholder-shown):invalid{
+//   outline-color: var(--color-danger);
+// }
+
+a {
+  color: hsl(
+    from var(--accent) h s 80%
+  ); //Keep hue and saturation as it is from original, but lighten the color:
+}
+
+.contact {
+  padding: 10rem 0;
+  grid-column: center-start / center-end;
+  &__content {
+    // border-radius: 15rem ;
+    // background-image: linear-gradient(
+    //   to right,
+    //   var(--bg),
+    //   var(--bg-dark)
+    // );
+    padding: 5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    @include respond(tab-port) {
+      display: block;
+      padding: 0;
+    }
+  }
+}
+
+//------------------------------text area-----------------------------
+
+.text-area {
+  background-color: var(--bg-light);
+  color: var(--text);
+  border: var(--border);
+  border-radius: 1.6rem;
+  padding: 1ex 2ex;
+  width: 100%;
+  resize: vertical; /* Allows users to resize vertically only */
+  min-height: 12rem; /* Give it a decent minimum height */
+  font: inherit; /* Inherit font styles from parent */
+  accent-color: var(--accent);
+
+  /* Additional styling for better appearance */
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+/* Focus state for better accessibility */
+.text-area:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px hsl(from var(--accent) h s 80% / 0.2);
+}
+
+/* Make the textarea span full width on all screen sizes */
+.form__group:has(.text-area) {
+  grid-column: 1 / -1;
+}
+//------------------------------------------------------------------
+
+.form {
+  display: grid; //FOR GAP BETWEEN EACH FORM ELEMENT
+  gap: 1rem;
+  @media (width > 720px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  background-color: var(--bg);
+  padding: 3rem;
+  border-radius: 1.5rem;
+  width: 100%;
+  height: 100%;
+  &__group {
+    display: grid; /* flexbox if you want to have label next to input */
+    gap: 0.5cap;
+  }
+
+  // &__label {
+    // text-transform: uppercase;
+    // text-box-trim: trim-both;
+    // text-box-edge: cap alphabetic;
+  // }
+  &__input {
+    background-color: var(--bg-light);
+    color: var(--text);
+    border: var(--border);
+    border-radius: 1rem;
+    padding: 1ex 2ex; //ex is the height of the lowercase letter 'x' relative unit.
+    accent-color: var(--accent) !important;
+
+    &:not([type="checkbox"], [type="radio"]) {
+      width: 100%;
+    }
+  }
+
+  &__group:has(.fine-print) {
+    grid-column: 1/-1;
+    display: flex;
+    gap: 0.5ch;
+    @include respond(phone) {
+      line-height: 1.3;
+      gap: 1ch;
+    }
+  }
+
+  &__button {
+    justify-self: start;
+    @include respond(tab-port) {
+      justify-self: stretch;
+      text-align: center;
+    }
+    &:hover {
+      background-color: #222;
+      cursor: pointer;
+      border-bottom: 1.5px solid var(--accent);
+    }
+  }
+
+  &__group:has(.text-area) {
+    grid-column: 1/-1;
+    // max-width: 50%;
+    resize: vertical;
+    width: 50%;
+    height: 50%;
+    min-height: 15rem; // comfortable height for messages
+    resize: vertical;
+    @include respond(tab-port) {
+      width: 100%;
+      min-height: 12rem;
+    }
+  }
+}

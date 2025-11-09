@@ -1,0 +1,131 @@
+.projects {
+  grid-column: center-start / center-end;
+
+  &__content {
+    padding: 10rem 0rem; //TB LR
+  }
+
+  &__grid {
+    display: grid;
+    padding: 0rem 1rem;
+
+    grid-template-columns: repeat(auto-fit,minmax(50rem, 1fr)); // our center is 1120px wide =112rem// so 112rem/2=56rem //now we can have 2 cards side by side
+    // here 50rem=500px, for 2 column grid layout.
+    gap: 1rem; // (gap is modern) use gap instead of grid-gap
+
+    @include respond(phone) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__project {
+    border-radius: 1rem;
+    background-color: var(--bg);
+    // padding: 8rem; //or // 
+    padding: clamp(2rem, 4vw, 8rem);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    // min-height: 50rem;
+
+    // &:nth-child(1) {
+    //   background-color: brown;
+    // }
+    // &:nth-child(2) {
+    //   background-color: blue;
+    // }
+    // &:nth-child(3) {
+    //   background-color: orange;
+    // }
+    // &:nth-child(4) {
+    //   background-color: yellow;
+    // }
+  }
+
+  //\\\\\\\\\\\\\\\\\\\\\\\ COMMENTS \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+  //! modern trick to handle videos
+  // &__video-wrapper {
+  //   aspect-ratio: 16/9;
+  //   //extra effects:
+  //   border-radius: 1rem;
+  //   overflow: hidden;
+  // }
+
+  // &__video {
+  //   width: 100%;
+  //   height: 100%;
+  //   object-fit: cover;
+  // }
+
+  // &__img-wrapper {
+  //   aspect-ratio: 16/9;
+  //   & img {
+  //     width: 100%;
+  //     height: 100%;
+  //     object-fit: cover;
+  //   }
+  // }
+
+  //!!!!!!!!!!!!!!!!!!!!!!!!!!
+  //! old trick: padding-bottom trick  to handle videos
+  //   &__video-container {
+  //   position: relative;
+  //   width: 100%;
+  //   height: 0;
+  //   padding-bottom: 56.25%; // Magic number
+  //   overflow: hidden;
+  //  }
+
+  // &__video {
+  //   position: absolute;
+  //   top: 0;
+  //   left: 0;
+  //   width: 100%;
+  //   height: 100%;
+  //   object-fit: cover;
+  // }
+
+  //!  similarly for images (modern)
+  // .image-wrapper {
+  //   aspect-ratio: 1/1; /* 1:1 aspect ratio */
+  // }
+  // .image-wrapper img {
+  //   width: 100%;
+  //   height: 100%;
+  //   object-fit: cover;
+  // }
+
+  //\\\\\\\\\\\\\\\\\\\\\\\\  END COMMENTS \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+  &__video-wrapper,
+  &__img-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9; // ✅ Choose your preferred ratio (e.g., 16:9, 4:3, 3:2)
+    overflow: hidden;
+    border-radius: 1rem; // optional
+  }
+
+  &__video-wrapper video,
+  &__img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // ✅ fills the area, maintains proportions
+    display: block;
+  }
+
+  &__description {
+    
+    text-align: center;
+    flex: 1; // Take remaining space
+
+    //?if there are more elements
+    // display:flex;
+    // flex-direction: column;
+    // justify-content: space-between;
+
+    // & p{
+      // text-transform: uppercase;
+    // }
+  }
+}

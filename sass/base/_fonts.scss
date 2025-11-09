@@ -1,0 +1,52 @@
+/* --- Silk-Serif Fonts --- */
+
+@font-face {
+    font-family: 'Silk Serif';
+    src: url('../css/fonts/Silk-Serif-ExtraLight.otf') format('opentype');
+    font-weight: 200; /* Extra Light weight */
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Silk Serif';
+    src: url('../css/fonts/Silk-Serif-Light.otf') format('opentype');
+    font-weight: 300; /* Light weight */
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Silk Serif';
+    src: url('../css/fonts/Silk-Serif-Medium.otf') format('opentype');
+    font-weight: 500; /* Medium weight */
+    font-style: normal;
+}
+
+
+/* --- Neue Haas Grotesk Display Fonts --- */
+@font-face {
+    font-family: 'Neue Haas Grotesk Display';
+    src: url('../css/fonts/NeueHaasGrotDisp-55Roman-Trial.otf') format('opentype');
+    font-weight: 400; /* Regular/Roman weight */
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Neue Haas Grotesk Display';
+    src: url('../css/fonts/NeueHaasGrotDisp-65Medium-Trial.otf') format('opentype');
+    font-weight: 500; /* Medium weight */
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Neue Haas Grotesk Display';
+    src: url('../css/fonts/NeueHaasGrotDisp-75Bold-Trial.otf') format('opentype');
+    font-weight: 700; /* Bold weight */
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Neue Haas Grotesk Display';
+    src: url('../css/fonts/NeueHaasGrotDisp-95Black-Trial.otf') format('opentype');
+    font-weight: 900; /* Black/Heavy weight */
+    font-style: normal;
+}

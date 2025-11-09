@@ -1,0 +1,277 @@
+
+// .hero {
+//   // background-color: orangered;//-----------------
+//   grid-column: full-start / full-end;
+
+//   height: 90vh;
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   // flex-direction: column;
+//   // font-size: 9rem;
+//   font-size: clamp(4rem, 7vw, 9rem);
+//   font-weight: 200;
+//   font-family: $font-primary;
+//   text-transform: uppercase;
+
+//   @include respond(tab-land) { //<1200
+//     grid-column: center-start / center-end;
+//     padding: 35rem 0;
+//     height: 70vh;
+//   }
+//   @include respond(tab-port) { //<900
+//     padding: 20rem 0;
+//     height: 50vh;
+//   }
+//   @include respond(phone) {
+//     padding: 20rem 0;
+//     height: 30vh;
+//   }
+
+//   &__content {
+//     // padding: 6rem 0;
+//     display: grid;
+//     grid-template-columns: repeat(8, minmax(0,1fr));
+//     grid-template-rows: repeat(4, min-content);
+//     // background-color: yellow;//-----------------
+//     width: 100%;
+//     max-width: 120rem; //-----------------
+//     overflow:hidden; // prevents text overflow during animation
+//   }
+
+//   & span {  
+//     display:inline-block; // !! very important necessary WHENEVER YOU ARE ANIMATING SPAN  !!
+//     line-height: 1; // but this is what i like
+//     //acc to rule line-height: 0.8;//big fonts small lineheight (capitalized then make two lines tight small lineheight)
+//     margin: 0;
+//     padding: 0;
+//     overflow: hidden;
+
+//     opacity: 0;
+//     transform-origin: left bottom;
+//     animation: rotateInUpLeft 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+
+//     &:nth-child(1) {
+//       grid-column: 2 / span 5;
+//       animation-delay: 0.1s;
+//     }
+//     &:nth-child(2) {
+//       grid-column: 3 / span 5;
+//       animation-delay: 0.3s;
+//     }
+//     &:nth-child(3) {
+//       grid-column: 4/ span 5;
+//       animation-delay: 0.5s;
+//     }
+//     &:nth-child(4) {
+//       grid-column: 5/ span 4;
+//       animation-delay: 0.7s;
+//     }
+
+//     @include respond(tab-land) {
+//       &:nth-child(1) {
+//         grid-column: 1 / 8;
+//         text-align: center;
+//       }
+
+//       &:nth-child(2) {
+//         grid-column: 2 / -2;
+//         text-align: center;
+//       }
+//       &:nth-child(3) {
+//         grid-column: 3/ 5;
+//         text-align: center;
+//       }
+
+//       &:nth-child(4) {
+//         grid-column: 4/ -1;
+//       }
+//     }
+
+//     @include respond(phone) {
+//       &:nth-child(1) {
+//         grid-column: 2 / span 5;
+//         text-align: center;
+//       }
+
+//       &:nth-child(2) {
+//         grid-column: 3 / span 5;
+//         text-align: center;
+//       }
+//       &:nth-child(3) {
+//         grid-column: 4/ span 2;
+//         text-align: center;
+//       }
+
+//       &:nth-child(4) {
+//         grid-column: 5 / span 4;
+//       }
+//     }
+//     //less than equal to 456px; // that is, 28.5em
+//     @media  only screen and (max-width: 28.5em ) {
+//       &:nth-child(1) {
+//         grid-column: 1 / span 5;
+//         // text-align: center;
+//       }
+
+//       &:nth-child(2) {
+//         grid-column: 2 / span 5;
+//         text-align: center;
+//       }
+//       &:nth-child(3) {
+//         grid-column: 3/ span 2;
+//         text-align: center;
+//       }
+
+//       &:nth-child(4) {
+//         grid-column: 4 / span 4;
+//       }
+//     }
+//   }
+// }
+
+
+.hero {
+  // background-color: orangered;//-----------------
+  grid-column: full-start / full-end;
+
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  // flex-direction: column;
+  // font-size: 9rem;
+  font-size: clamp(4rem, 7vw, 9rem);
+  font-weight: 200;
+  font-family: $font-primary;
+  text-transform: uppercase;
+
+  @include respond(tab-land) {
+    //<1200
+    grid-column: center-start / center-end;
+    padding: 35rem 0;
+    height: 70vh;
+  }
+  @include respond(tab-port) {
+    //<900
+    padding: 20rem 0;
+    height: 50vh;
+  }
+  @include respond(phone) {
+    padding: 20rem 0;
+    height: 30vh;
+  }
+
+  &__content {
+    // padding: 6rem 0;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(4, min-content);
+    // background-color: yellow;//-----------------
+    width: 100%;
+    max-width: 120rem; //-----------------
+  }
+
+  &__wrapper {
+    position: relative;
+    overflow: hidden;//? this is the reason why we created hero__wrapper. to mask the animated span.
+    line-height: 1; // but this is what i like
+    //acc to rule line-height: 0.8;//big fonts small lineheight (capitalized then make two lines tight small lineheight)
+    // background-color: green;
+
+    &:nth-child(1) {
+      grid-column: 2 / span 5;
+      & span {
+        animation-delay: 0.1s;
+      }
+    }
+    &:nth-child(2) {
+      grid-column: 3 / span 5;
+      & span {
+        animation-delay: 0.2s;
+      }
+    }
+    &:nth-child(3) {
+      grid-column: 4 / span 5;
+      & span {
+        animation-delay: 0.3s;
+      }
+    }
+    &:nth-child(4) {
+      grid-column: 5 / span 4;
+      & span {
+        animation-delay: 0.4s;
+      }
+    }
+
+    @include respond(tab-land) {
+      &:nth-child(1) {
+        grid-column: 1 / 8;
+        text-align: center;
+      }
+
+      &:nth-child(2) {
+        grid-column: 2 / -2;
+        text-align: center;
+      }
+      &:nth-child(3) {
+        grid-column: 3/ 5;
+        text-align: center;
+      }
+
+      &:nth-child(4) {
+        grid-column: 4/ -1;
+      }
+    }
+
+    @include respond(phone) {
+      &:nth-child(1) {
+        grid-column: 2 / span 5;
+        text-align: center;
+      }
+
+      &:nth-child(2) {
+        grid-column: 3 / span 5;
+        text-align: center;
+      }
+      &:nth-child(3) {
+        grid-column: 4 / span 2;
+        text-align: center;
+      }
+
+      &:nth-child(4) {
+        grid-column: 5 / span 4;
+      }
+    }
+    //less than equal to 456px; // that is, 28.5em
+    @media only screen and (max-width: 28.5em) {
+      &:nth-child(1) {
+        grid-column: 1 / span 5;
+        // text-align: center;
+      }
+
+      &:nth-child(2) {
+        grid-column: 2 / span 5;
+        text-align: center;
+      }
+      &:nth-child(3) {
+        grid-column: 3 / span 2;
+        text-align: center;
+      }
+
+      &:nth-child(4) {
+        grid-column: 4 / span 4;
+      }
+    }
+  }
+
+  &__wrapper span {
+    display: inline-block; //!!.*********** Because Transforms Don’t Work Properly on Inline Elements**************************************************//
+    opacity: 0;
+    transform-origin: left bottom;
+    animation: rotateInUpLeft 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    //? forwards keyword: The element stays in its final keyframe state after the animation ends.✅
+    //? without forwards keyword:  When the animation ends, the element snaps back to its original styles (before the animation). That means it would go back to opacity: 0 and transform: rotate(45deg) 
+    // background-color: red;
+  }
+}

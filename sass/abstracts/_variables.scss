@@ -1,0 +1,91 @@
+// Use CSS variables (--color) for themeable / runtime styles (like dark & light mode).
+// Use Sass variables ($color) for build-time constants (like spacing, breakpoints, or non-theme colors).
+
+// COLORS
+$color-primary: #55c57a;
+$color-primary-light: #7ed56f;
+$color-primary-dark: #28b485;
+
+$color-secondary-light: #ffb900;
+$color-secondary-dark: #ff7730;
+
+$color-tertiary-light: #2998ff;
+$color-tertiary-dark: #5643fa;
+
+$color-grey-light-1: #f7f7f7;
+$color-grey-light-2: #eee;
+
+$color-grey-dark: #777;
+$color-grey-dark-2: #999;
+$color-grey-dark-3: #333;
+
+$color-white: #fff;
+$color-black: #000;
+
+
+// FONT
+$default-font-size: 1.6rem;
+//I defined
+$header-font-size: 2rem;
+$font-primary: 'Silk Serif', sans-serif;
+$font-secondary: 'Neue Haas Grotesk Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+// Font weights
+// | Weight | Keyword     | Description                  |
+// | :----- | :---------- | :--------------------------- |
+// | 100    | Thin        | Hairline                     |
+// | 200    | Extra Light | Ultra Light                  |
+// | 300    | Light       | Slightly thinner than normal |
+// | 400    | Normal      | Regular                      |
+// | 500    | Medium      | Slightly heavier than normal |
+// | 600    | Semi-Bold   | Demi-Bold                    |
+// | 700    | Bold        | Standard bold                |
+// | 800    | Extra-Bold  | Heavier bold                 |
+// | 900    | Black       | Very thick                   |
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+
+
+// GRID
+$grid-width: 114rem;
+$gutter-vertical: 8rem;
+$gutter-vertical-small: 6rem;
+$gutter-horizontal: 6rem;
+
+
+
+// // ===========================
+// // 🎨 Brand Colors
+// // ===========================
+
+// $color-primary: #3A86FF;        // clean, vivid blue
+// $color-primary-light: #6CAEFF;  // hover, highlights
+// $color-primary-dark: #265DCC;   // pressed, active states
+
+// $color-secondary-light: #FFBE0B; // warm yellow-gold accent
+// $color-secondary-dark: #FB5607;  // deep orange for contrast
+
+// $color-tertiary-light: #8338EC;  // violet for optional accents
+// $color-tertiary-dark: #3A0CA3;   // deep purple
+
+// // ===========================
+// // ⚪️ Neutrals
+// // ===========================
+// $color-grey-light-1: #f5f5f5;
+// $color-grey-light-2: #e0e0e0;
+
+// $color-grey-dark: #555;
+// $color-grey-dark-2: #777;
+// $color-grey-dark-3: #222;
+
+// $color-white: #ffffff;
+// $color-black: #000000;
+
+// // ===========================
+// // 🌈 Semantic Roles (optional)
+// // ===========================
+// $color-success: #38b000;
+// $color-error: #e63946;
+// $color-warning: #ffba08;
